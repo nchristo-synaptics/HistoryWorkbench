@@ -3,7 +3,7 @@
 from typing import cast
 
 from ....qt import QtCore, QtGui, QtWidgets
-from ....utils import translate
+from ....utils import term, translate
 from .models import HistorySelection
 
 
@@ -139,7 +139,9 @@ class HistoryList(QtWidgets.QListWidget):
         """Show always-available Current Files bulk actions without querying file state."""
         menu = QtWidgets.QMenu(self)
         menu.setToolTipsVisible(True)
-        review_all_action = menu.addAction(translate("History", "Mark All Files Reviewed"))
+        review_all_action = menu.addAction(
+            term(translate("History", "Mark All Files Reviewed"), translate("History", "Stage All Files"))
+        )
         discard_action = menu.addAction(translate("History", "Discard All Changes"))
         tooltip = translate(
             "History", "Discard edits to all current files and restore their last reviewed or saved versions."
@@ -163,7 +165,9 @@ class HistoryList(QtWidgets.QListWidget):
         )
         menu = QtWidgets.QMenu(self)
         menu.setToolTipsVisible(True)
-        action = menu.addAction(translate("History", "Remove All Files From Reviewed"))
+        action = menu.addAction(
+            term(translate("History", "Remove All Files From Reviewed"), translate("History", "Unstage All Files"))
+        )
         action.setToolTip(tooltip)
         action.setStatusTip(tooltip)
         selected_action = menu.exec(self.mapToGlobal(pos))
@@ -174,8 +178,18 @@ class HistoryList(QtWidgets.QListWidget):
     def _show_commit_context_menu(self, pos: QtCore.QPoint, selection: HistorySelection) -> None:
         """Show commit-row context actions."""
         menu = QtWidgets.QMenu(self)
-        restore_action = menu.addAction(translate("History", "Restore All Files From Iteration"))
-        copy_id_action = menu.addAction(translate("History", "Copy Iteration ID to Clipboard"))
+        restore_action = menu.addAction(
+            term(
+                translate("History", "Restore All Files From Iteration"),
+                translate("History", "Restore All Files From Commit"),
+            )
+        )
+        copy_id_action = menu.addAction(
+            term(
+                translate("History", "Copy Iteration ID to Clipboard"),
+                translate("History", "Copy Commit Hash to Clipboard"),
+            )
+        )
         selected_action = menu.exec(self.mapToGlobal(pos))
 
         if selected_action == restore_action:

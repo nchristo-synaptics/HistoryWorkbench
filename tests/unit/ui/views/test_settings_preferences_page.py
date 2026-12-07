@@ -239,6 +239,23 @@ class TestDiffSettingsPreferencesPage:
         assert save_action.saved_state is not None
         assert save_action.saved_state.git_executable == "C:/PortableGit/bin/git.exe"
 
+    def test_git_terminology_checkbox_loads_and_saves(self) -> None:
+        _ensure_qapplication()
+
+        save_action = _FakeSaveDiffSettingsAction()
+        page = DiffSettingsPreferencesPage(
+            get_settings_action=_FakeGetDiffSettingsAction(replace(_make_state(), git_terminology=True)),
+            save_settings_action=save_action,
+        )
+        page.loadSettings()
+        assert page._git_terminology_checkbox.isChecked()
+
+        page._git_terminology_checkbox.setChecked(False)
+        page.saveSettings()
+
+        assert save_action.saved_state is not None
+        assert save_action.saved_state.git_terminology is False
+
     def test_git_executable_browse_button_fills_line_edit(self, monkeypatch) -> None:
         _ensure_qapplication()
 

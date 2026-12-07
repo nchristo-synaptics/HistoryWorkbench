@@ -103,6 +103,7 @@ The UI layer owns presenter state, Qt views, dialog flow, display feedback, sign
 - `views/` contains Qt widgets, child view components, dialog helpers, theme helpers, and preferences UI.
 - `HistoryPanelView` supplies `widget()` and `onHasMsg()` callbacks for FreeCAD's native MDI wrapper. It does not advertise canvas capabilities such as `CanPan` or `AllowsOverlayOnHover`, matching Start-style overlay behavior. Overlay auto-hide still follows FreeCAD's non-3D-view preference, and explicit overlay hint clicks remain available.
 - User-facing UI text is translated at display sites with literal `translate("History", "...")` calls, or defined with `QT_TRANSLATE_NOOP` when deferred.
+- Short labels that differ between CAD and git terminology (Save Iteration/Commit, Reviewed Area/Staging Area) wrap both literals in `term(cad, git)` from `utils.py`. The workbench applies the git-terminology preference at `Initialize`, so a change takes effect after restarting FreeCAD. Longer messages keep CAD wording.
 
 Presenter responsibilities are split by kind:
 

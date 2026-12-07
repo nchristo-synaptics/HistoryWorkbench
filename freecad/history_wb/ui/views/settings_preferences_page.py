@@ -142,6 +142,12 @@ class DiffSettingsPreferencesPage:
         git_help_text.setWordWrap(True)
         root_layout.addWidget(git_help_text)
 
+        self._git_terminology_checkbox = QtWidgets.QCheckBox(
+            translate("History", "Use git terminology (Commit, Repository, Staged)"), self.form
+        )
+        self._git_terminology_checkbox.setToolTip(translate("History", "Takes effect after restarting FreeCAD."))
+        root_layout.addWidget(self._git_terminology_checkbox)
+
         root_layout.addStretch(1)
 
         self._excluded_types_default_radio = self._excluded_types_controls.default_radio
@@ -174,6 +180,7 @@ class DiffSettingsPreferencesPage:
         self._apply_by_type_state(self._excluded_by_type_controls, state.excluded_properties_by_type)
         self._float_precision_spin.setValue(state.float_precision)
         self._git_executable_edit.setText(state.git_executable)
+        self._git_terminology_checkbox.setChecked(state.git_terminology)
         self._is_loading = False
         self._sync_visibility()
 
@@ -195,6 +202,7 @@ class DiffSettingsPreferencesPage:
             ),
             float_precision=self._float_precision_spin.value(),
             git_executable=self._git_executable_edit.text(),
+            git_terminology=self._git_terminology_checkbox.isChecked(),
         )
         result = self._save_settings_action.execute(state_to_save)
         if not result.is_success:

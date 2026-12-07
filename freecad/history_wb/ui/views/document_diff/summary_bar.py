@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from ....qt import QtCore, QtGui, QtWidgets
 from ....resources import get_icon_path
-from ....utils import translate
+from ....utils import term, translate
 from ..widgets.buttons import make_row_action_button
 from .summary_state import SummaryButtonState, SummaryCounts
 
@@ -55,7 +55,7 @@ class DocumentDiffSummaryBar(QtWidgets.QWidget):
         self._action_layout.setContentsMargins(0, 0, 0, 0)
         self._action_layout.setSpacing(4)
 
-        mark_all_reviewed_text = translate("History", "Mark All Reviewed")
+        mark_all_reviewed_text = term(translate("History", "Mark All Reviewed"), translate("History", "Stage All"))
         self._stage_all_button = make_row_action_button(
             icon_name="Add.svg",
             tooltip=mark_all_reviewed_text,

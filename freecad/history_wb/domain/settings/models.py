@@ -1,6 +1,7 @@
 # File responsibility: Defines the Settings dataclass containing user
 # configuration for the workbench including excluded types, properties,
-# type-specific property exclusions, and the git executable path.
+# type-specific property exclusions, the git executable path, and the
+# git-terminology display toggle.
 """Settings data models."""
 
 from dataclasses import dataclass
@@ -15,3 +16,4 @@ class Settings:
     excluded_properties_by_type: dict[str, list[str]]
     float_precision: int = 2  # Decimal places for float comparison and display
     git_executable: str = ""  # Path to the git executable; empty means search PATH
+    git_terminology: bool = False  # Label the UI with git terms instead of CAD-friendly ones

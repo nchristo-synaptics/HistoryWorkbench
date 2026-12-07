@@ -1,10 +1,10 @@
-# File responsibility: Unit tests for float comparison helper functions.
+# File responsibility: Unit tests for float comparison and terminology selection helpers.
 """Unit tests for utility functions in the Diff Workbench."""
 
 import pytest
 
 from freecad.history_wb.domain.config import FLOAT_PRECISION
-from freecad.history_wb.utils import float_values_equal
+from freecad.history_wb.utils import float_values_equal, set_git_terminology, term
 
 
 class TestFloatValuesEqual:
@@ -36,3 +36,13 @@ class TestFloatValuesEqual:
         """Test that float_values_equal uses the configured precision."""
         assert float_values_equal(1.0, 1.0 + 1e-8, FLOAT_PRECISION) is True
         assert float_values_equal(1.0, 1.1, FLOAT_PRECISION) is False
+
+
+class TestTerm:
+    @pytest.mark.parametrize(("enabled", "expected"), [(False, "Save Iteration"), (True, "Commit")])
+    def test_term_selects_phrase_for_terminology(self, enabled: bool, expected: str) -> None:
+        set_git_terminology(enabled)
+        try:
+            assert term("Save Iteration", "Commit") == expected
+        finally:
+            set_git_terminology(False)

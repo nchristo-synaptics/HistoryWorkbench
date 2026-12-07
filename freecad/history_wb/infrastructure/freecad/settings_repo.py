@@ -1,6 +1,6 @@
 # File responsibility: This module implements the FreeCAD settings persistence model,
 # including mode flags, custom values, initialization markers, and float precision
-# normalization for Diff Workbench preferences stored via FreeCAD ParamGet.
+# normalization for History Workbench preferences stored via FreeCAD ParamGet.
 """FreeCAD settings repository implementation."""
 
 from __future__ import annotations
@@ -66,6 +66,7 @@ class FreeCADSettingsRepository:
 
     KEY_FLOAT_PRECISION = "FloatPrecision"
     KEY_GIT_EXECUTABLE = "***"
+    KEY_GIT_TERMINOLOGY = "GitTerminology"
 
     def __init__(self, ctx: FreeCadContext) -> None:
         self._ctx = ctx
@@ -167,6 +168,7 @@ class FreeCADSettingsRepository:
             excluded_properties_by_type=self._get_by_type_state(),
             float_precision=self._get_float_precision(),
             git_executable=self._get_git_executable(),
+            git_terminology=self._get_group().GetBool(self.KEY_GIT_TERMINOLOGY, False),
         )
 
     def save_persistence_state(self, state: SettingsPersistenceState) -> None:
@@ -186,6 +188,7 @@ class FreeCADSettingsRepository:
         self._set_by_type_state(state.excluded_properties_by_type)
         self._set_float_precision(state.float_precision)
         self._set_git_executable(state.git_executable)
+        self._get_group().SetBool(self.KEY_GIT_TERMINOLOGY, state.git_terminology)
         self._cached_settings = self._build_settings_from_state(state)
 
     def _build_settings_from_state(self, state: SettingsPersistenceState) -> Settings:

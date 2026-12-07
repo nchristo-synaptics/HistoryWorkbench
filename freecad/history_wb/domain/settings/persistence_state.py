@@ -35,6 +35,7 @@ class SettingsPersistenceState:
     excluded_properties_by_type: ByTypeSettingState
     float_precision: int
     git_executable: str = ""
+    git_terminology: bool = False
 
     def to_effective_settings(
         self,
@@ -62,6 +63,7 @@ class SettingsPersistenceState:
             ),
             float_precision=self.float_precision,
             git_executable=normalize_git_executable(self.git_executable),
+            git_terminology=self.git_terminology,
         )
 
 

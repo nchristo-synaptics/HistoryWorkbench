@@ -7,7 +7,7 @@ from functools import partial
 from ....domain.diff.models import DiffState
 from ....qt import QtCore, QtGui, QtWidgets
 from ....resources import get_icon_path
-from ....utils import translate
+from ....utils import term, translate
 from ...presenters.presentation_models import DiffTreePresentation
 from ..history.models import HistorySelection
 from ..widgets.buttons import make_row_action_button
@@ -17,7 +17,9 @@ from .status_indicators import DocumentStatusIndicatorsWidget
 
 
 ROW_ACTION_BUTTON_WIDTH = 30
-MARK_REVIEWED_TOOLTIP = translate("History", "Mark this document as reviewed")
+MARK_REVIEWED_TOOLTIP = term(
+    translate("History", "Mark this document as reviewed"), translate("History", "Stage this document")
+)
 REMOVE_REVIEWED_TOOLTIP = translate(
     "History",
     "Remove document(s) from Reviewed.\n"

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from ....domain.git.models import GitRepositoryInitCandidate
 from ....qt import QtWidgets
-from ....utils import translate
+from ....utils import term, translate
 from ..widgets.buttons import make_dialog_button_box
 
 
@@ -22,15 +22,22 @@ class GitConfigDialogResult:
 def show_save_iteration_dialog(parent: QtWidgets.QWidget) -> str | None:
     """Show Save Iteration dialog and return notes when accepted."""
     dialog = QtWidgets.QDialog(parent)
-    dialog.setWindowTitle(translate("History", "Save Iteration"))
+    dialog.setWindowTitle(term(translate("History", "Save Iteration"), translate("History", "Commit")))
     dialog.setSizeGripEnabled(True)
 
     layout = QtWidgets.QVBoxLayout(dialog)
-    label = QtWidgets.QLabel(translate("History", "Enter iteration notes:"))
+    label = QtWidgets.QLabel(
+        term(translate("History", "Enter iteration notes:"), translate("History", "Enter commit message:"))
+    )
     layout.addWidget(label)
 
     text_edit = QtWidgets.QPlainTextEdit(dialog)
-    text_edit.setPlaceholderText(translate("History", "Enter iteration notes (subject and optional body)..."))
+    text_edit.setPlaceholderText(
+        term(
+            translate("History", "Enter iteration notes (subject and optional body)..."),
+            translate("History", "Enter commit message (subject and optional body)..."),
+        )
+    )
     text_edit.setTabStopDistance(40)
     text_edit.setMinimumHeight(100)
     text_edit.setSizePolicy(QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Expanding)
@@ -270,7 +277,9 @@ def show_init_repository_dialog(
 ) -> str | None:
     """Show repository initialization dialog and return selected directory."""
     dialog = QtWidgets.QDialog(parent)
-    dialog.setWindowTitle(translate("History", "Initialize Project"))
+    dialog.setWindowTitle(
+        term(translate("History", "Initialize Project"), translate("History", "Initialize Repository"))
+    )
     dialog.setSizeGripEnabled(True)
     layout = QtWidgets.QVBoxLayout(dialog)
     layout.addWidget(

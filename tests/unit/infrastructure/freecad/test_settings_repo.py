@@ -256,3 +256,14 @@ class TestFreeCADSettingsRepository:
 
         assert group.GetString(FreeCADSettingsRepository.KEY_GIT_EXECUTABLE, "unset") == ""
         assert repo.get_git_executable() == ""
+
+    def test_git_terminology_defaults_off_and_persists_on_save(self) -> None:
+        group = _FakeParamGet()
+        ctx = FreeCadContext(app=_FakeApp(group), gui=_FakeGui())  # type: ignore[arg-type]
+        repo = FreeCADSettingsRepository(ctx)
+        assert repo.get_settings().git_terminology is False
+
+        repo.save_persistence_state(replace(repo.get_persistence_state(), git_terminology=True))
+
+        assert repo.get_settings().git_terminology is True
+        assert FreeCADSettingsRepository(ctx).get_settings().git_terminology is True

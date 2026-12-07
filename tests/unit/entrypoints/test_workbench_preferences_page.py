@@ -17,6 +17,19 @@ class _FakeWorkbenchBase:
         return None
 
 
+class _DefaultParamGroup:
+    """FreeCAD parameter group holding no stored values."""
+
+    def GetString(self, _key: str, default: str = "") -> str:
+        return default
+
+    def GetBool(self, _key: str, default: bool = False) -> bool:
+        return default
+
+    def GetInt(self, _key: str, default: int = 0) -> int:
+        return default
+
+
 def test_workbench_initializes_and_registers_preference_page_once(monkeypatch) -> None:  # type: ignore[no-untyped-def]
     fake_gui = ModuleType("FreeCADGui")
     fake_gui.Workbench = _FakeWorkbenchBase
@@ -80,6 +93,7 @@ def test_preference_registration_is_idempotent_across_module_reload(monkeypatch)
 
     fake_app = ModuleType("FreeCAD")
     fake_app.Qt = SimpleNamespace(QT_TRANSLATE_NOOP=lambda _ctx, text: text)
+    fake_app.ParamGet = lambda _path: _DefaultParamGroup()
 
     monkeypatch.setitem(sys.modules, "FreeCADGui", fake_gui)
     monkeypatch.setitem(sys.modules, "FreeCAD", fake_app)

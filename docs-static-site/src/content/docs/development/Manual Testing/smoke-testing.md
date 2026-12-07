@@ -148,5 +148,7 @@ description: Checklist for project detection, iteration operations, settings, an
 - Git executable: clear the field and save to return to PATH lookup
 - Git executable: popup "Git Not Found" when git is neither configured nor on PATH, or the configured path is not a readable executable (refresh project, initialize project, save iteration)
 - Git executable: no popup when detection simply finds no repository but git works
+- Git terminology: enable, save, restart FreeCAD; toolbar/menu labels, history panel areas, context menus, and save dialog use git terms (Commit, Repository, Staging Area, Working Tree)
+- Git terminology: disable, save, restart FreeCAD; labels return to CAD terms
 - Settings save and load persistence
 - Settings info text: changes affect comparison only, not saved snapshots

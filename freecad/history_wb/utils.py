@@ -1,12 +1,13 @@
-# File responsibility: Utility functions and classes for the Diff Workbench.
+# File responsibility: Utility functions and classes for the Diff Workbench, including
+# logging, float helpers, translation, and CAD/git terminology selection for UI text.
 """Utility functions and classes for the Diff Workbench.
 
 This module contains shared utilities including the unified logging system
-and translation helper for FreeCAD UI text.
+translation helper, and CAD/git terminology selection for FreeCAD UI text.
 """
 
 import traceback
-from typing import Protocol
+from typing import Protocol, TypeVar
 
 from .qt import QtCore
 
@@ -215,6 +216,29 @@ def translate(context: str, text: str) -> str:
         return text
 
 
+_Phrase = TypeVar("_Phrase")
+_git_terminology = False
+
+
+def set_git_terminology(enabled: bool) -> None:
+    """Select git terms for UI text created after this call.
+
+    Called once at workbench Initialize, before commands and views build
+    their labels, so changing the preference takes effect after a restart.
+    """
+    global _git_terminology
+    _git_terminology = enabled
+
+
+def term(cad: _Phrase, git: _Phrase) -> _Phrase:
+    """Return the git phrase when git terminology is selected, else the CAD phrase.
+
+    Pass both phrases as ``translate(...)`` or ``QT_TRANSLATE_NOOP(...)``
+    literals so translation extraction records both.
+    """
+    return git if _git_terminology else cad
+
+
 __all__ = [
     "LoggerProtocol",
     "StdoutLogger",
@@ -224,4 +248,6 @@ __all__ = [
     "format_float",
     "float_values_equal",
     "translate",
+    "set_git_terminology",
+    "term",
 ]

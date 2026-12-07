@@ -1,6 +1,7 @@
 # File responsibility: Defines the HistoryWorkbench class that integrates
 # the workbench into FreeCAD's GUI with menus, toolbars, and a native History view.
-# Container initialization is deferred to Activated() for faster startup.
+# Container initialization is deferred to Activated() for faster startup; the
+# terminology preference is applied at Initialize, before labels are built.
 """FreeCAD workbench registration and native History view lifecycle.
 
 Defines the Gui.Workbench subclass used by FreeCAD to create menus/toolbars
@@ -14,7 +15,7 @@ from typing import cast
 
 from ..qt import QtCore, QtGui, QtWidgets
 from ..resources import ICONPATH
-from ..utils import Log, set_logger, translate
+from ..utils import Log, set_git_terminology, set_logger, translate
 
 
 _PREFERENCES_REGISTRY_ATTR = "_history_wb_preference_pages"
@@ -70,6 +71,12 @@ if Gui is not None:
             """Called at first activation; register commands and setup UI structure."""
 
             from ..entrypoints.commands import register_commands
+            from ..infrastructure.freecad.ports import get_freecad_runtime_context
+            from ..infrastructure.freecad.settings_repo import FreeCADSettingsRepository
+
+            # Command and view labels are built from here on, before the container exists
+            settings = FreeCADSettingsRepository(get_freecad_runtime_context()).get_settings()
+            set_git_terminology(settings.git_terminology)
 
             # Register commands (lightweight - just registers command names with FreeCAD)
             register_commands()

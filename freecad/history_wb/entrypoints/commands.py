@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, TypedDict
 
 from ..qt import QtCore
 from ..resources import ICONPATH
-from ..utils import Log, translate
+from ..utils import Log, term, translate
 
 
 if TYPE_CHECKING:
@@ -92,7 +92,10 @@ class _CommitCommand:
     def GetResources(self) -> CommandResources:
         """Return FreeCAD command metadata for UI integration."""
         return {
-            "MenuText": QtCore.QT_TRANSLATE_NOOP("HistoryCommit", "Save Iteration"),
+            "MenuText": term(
+                QtCore.QT_TRANSLATE_NOOP("HistoryCommit", "Save Iteration"),
+                QtCore.QT_TRANSLATE_NOOP("HistoryCommit", "Commit"),
+            ),
             "ToolTip": QtCore.QT_TRANSLATE_NOOP("HistoryCommit", "Save reviewed changes as an iteration"),
             "Pixmap": os.path.join(ICONPATH, "Commit.svg"),
         }
@@ -117,7 +120,10 @@ class _RefreshRepositoryCommand:
     def GetResources(self) -> CommandResources:
         """Return FreeCAD command metadata for UI integration."""
         return {
-            "MenuText": QtCore.QT_TRANSLATE_NOOP("HistoryRefreshRepository", "Refresh Project"),
+            "MenuText": term(
+                QtCore.QT_TRANSLATE_NOOP("HistoryRefreshRepository", "Refresh Project"),
+                QtCore.QT_TRANSLATE_NOOP("HistoryRefreshRepository", "Refresh Repository"),
+            ),
             "ToolTip": QtCore.QT_TRANSLATE_NOOP(
                 "HistoryRefreshRepository",
                 "Refresh the detected project and reload iterations.\n"
@@ -146,7 +152,10 @@ class _InitializeGitRepositoryCommand:
     def GetResources(self) -> CommandResources:
         """Return FreeCAD command metadata for UI integration."""
         return {
-            "MenuText": QtCore.QT_TRANSLATE_NOOP("HistoryInitializeGitRepository", "Initialize Project"),
+            "MenuText": term(
+                QtCore.QT_TRANSLATE_NOOP("HistoryInitializeGitRepository", "Initialize Project"),
+                QtCore.QT_TRANSLATE_NOOP("HistoryInitializeGitRepository", "Initialize Repository"),
+            ),
             "ToolTip": QtCore.QT_TRANSLATE_NOOP(
                 "HistoryInitializeGitRepository",
                 "Initialize a new project in the selected directory",
@@ -173,9 +182,9 @@ class _OpenAllDocumentsInRepositoryCommand:
     def GetResources(self) -> CommandResources:
         """Return FreeCAD command metadata for UI integration."""
         return {
-            "MenuText": QtCore.QT_TRANSLATE_NOOP(
-                "HistoryOpenAllDocumentsInRepository",
-                "Open All Documents in Project",
+            "MenuText": term(
+                QtCore.QT_TRANSLATE_NOOP("HistoryOpenAllDocumentsInRepository", "Open All Documents in Project"),
+                QtCore.QT_TRANSLATE_NOOP("HistoryOpenAllDocumentsInRepository", "Open All Documents in Repository"),
             ),
             "ToolTip": QtCore.QT_TRANSLATE_NOOP(
                 "HistoryOpenAllDocumentsInRepository",
@@ -202,7 +211,7 @@ class _OpenAllDocumentsInRepositoryCommand:
         repo = ui_registry.application_state.git_repository
         if repo is None:
             dialog_view.show_warning_message(
-                translate("History", "No Project"),
+                term(translate("History", "No Project"), translate("History", "No Repository")),
                 translate("History", "No project detected. Open a FreeCAD document in a project first."),
             )
             return
